@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Révision bio UAA3</title>
-<meta name="claude:search" content="Application de révision de biologie pour élèves du secondaire : la cellule, les molécules du vivant, l'ADN et les mutations. On s'entraîne avec un quiz à choix multiples, des cartes mémoire à retourner, un exercice de brin d'ADN complémentaire et un tableau des types de cellules à cocher. Style planche de microscope, couleurs de colorants rose et indigo.">
+<meta name="claude:search" content="Application de révision de biologie pour élèves du secondaire : la cellule, les molécules du vivant, l'ADN et les mutations. On lit une fiche de théorie illustrée, puis on s'entraîne avec un quiz à choix multiples, des cartes mémoire à retourner, un exercice de brin d'ADN complémentaire et un tableau des types de cellules à cocher. Style planche de microscope, couleurs de colorants rose et indigo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -86,6 +86,32 @@ thead th{font-size:14px;color:var(--mute)}
 .cb.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .cb.bad{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
 .msg{font-weight:700;margin-top:14px}
+.th{display:grid;gap:16px}
+.th h3{font-size:clamp(22px,3vw,28px);color:var(--indigo);margin-bottom:10px}
+.th h4{font:600 19px Fredoka,sans-serif;margin:0}
+.th ul,.th ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.th p{margin:12px 0 0}
+.ch{font-size:clamp(24px,3.4vw,32px);margin-top:14px;color:var(--pink)}
+.toc{display:flex;gap:8px;padding-bottom:4px}
+.toc a{flex:none;font-weight:700;font-size:15px;color:var(--indigo);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.grid3>div{background:var(--bg);border-radius:14px;padding:14px}
+.grid3 p{margin:6px 0 0}
+.size{font:600 22px Fredoka,sans-serif;color:var(--pink)}
+.eq{margin-top:12px;background:var(--indigo);color:#fff;border-radius:14px;padding:12px 16px;font:600 clamp(17px,2.4vw,21px) Fredoka,sans-serif}
+:root[data-theme=dark] .eq{background:#2f2c86}
+.eq .lbl{display:block;font:600 14px Nunito,sans-serif;color:#cfd0ff}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.fam div{background:var(--pinkbg);border-radius:14px;padding:12px;display:grid;gap:2px}
+.fam b{font:600 18px Fredoka,sans-serif}.fam em{font-style:normal;color:var(--mute);font-size:15px}
+.key{background:var(--pinkbg);border-radius:14px;padding:12px 16px;font-size:18px}
+.hint{color:var(--mute);font-size:15px}
+.b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;color:#fff;font:600 16px Fredoka,sans-serif}
+.mini{min-width:360px;margin-top:14px}.mini td{text-align:left}
+.steps{counter-reset:s;list-style:none;padding:0!important;margin-top:14px!important}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:baseline}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--indigo);color:#fff;display:grid;place-items:center;font:600 15px Fredoka,sans-serif}
+html{scroll-padding-top:16px}
 footer{color:var(--mute);font-size:14px;text-align:center}
 @media(max-width:700px){.hero{grid-template-columns:1fr}header svg{max-height:150px}.dna{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
@@ -121,6 +147,7 @@ footer{color:var(--mute);font-size:14px;text-align:center}
    </svg>
   </div>
   <nav role="tablist">
+   <button role="tab" id="t-th" aria-selected="false" data-p="th">Théorie</button>
    <button role="tab" id="t-quiz" aria-selected="true" data-p="quiz">Quiz</button>
    <button role="tab" id="t-cards" aria-selected="false" data-p="cards">Cartes mémoire</button>
    <button role="tab" id="t-dna" aria-selected="false" data-p="dna">Brin d'ADN</button>
@@ -130,6 +157,119 @@ footer{color:var(--mute);font-size:14px;text-align:center}
 </header>
 
 <main class="band"><div class="wrap">
+
+<section class="panel" id="th">
+ <div class="th">
+  <div class="scroll toc"><a href="#s1">La cellule</a><a href="#s2">Microscope</a><a href="#s3">3 types de cellules</a><a href="#s4">Matière vivante</a><a href="#s5">Parenté</a><a href="#s6">ADN</a><a href="#s7">Transgenèse</a><a href="#s8">Mutations</a></div>
+
+  <h2 class="ch">Chapitre 1 · Ce que tous les êtres vivants ont en commun</h2>
+
+  <article class="box" id="s1"><h3>La cellule, brique de base du vivant</h3>
+   <ul>
+    <li><b>Hooke (1665)</b> observe du liège au microscope (×30) et y voit des petites « chambres » : il les appelle <b>cellules</b>.</li>
+    <li><b>Van Leeuwenhoek</b> observe toutes sortes de cellules avec une loupe améliorée. C'est lui qui dessine le premier <b>noyau</b>.</li>
+    <li><b>Théorie cellulaire (1839, Schleiden et Schwann)</b> : tout être vivant est formé de cellules.</li>
+    <li><b>Unicellulaire</b> = une seule cellule. <b>Pluricellulaire</b> = plusieurs cellules.</li>
+   </ul></article>
+
+  <article class="box" id="s2"><h3>Le microscope optique</h3>
+   <ul>
+    <li>Il fonctionne avec la <b>lumière visible</b>. L'échantillon doit être très fin.</li>
+    <li>Il grossit au maximum <b>×1500</b>.</li>
+    <li><b>Pouvoir de résolution</b> : la distance en dessous de laquelle deux points ne paraissent plus séparés. Au microscope optique, il vaut <b>1 µm</b>. On ne voit donc pas les petits détails de la cellule.</li>
+    <li>Les <b>colorants</b> aident à voir : l'hématoxyline colore le noyau en bleu, l'éosine le cytoplasme en rose, le bleu de méthylène sert pour les cellules de la joue et le lugol pour l'oignon.</li>
+   </ul></article>
+
+  <article class="box" id="s3"><h3>Les 3 types de cellules</h3>
+   <div class="grid3">
+    <div><h4>Cellule animale</h4><p class="size">≈ 50 µm</p><p>Elle a une membrane plasmique, un cytoplasme, un noyau et des organites, dont les <b>mitochondries</b>.</p></div>
+    <div><h4>Cellule végétale</h4><p class="size">≈ 50 à 100 µm</p><p>Elle a tout ce qu'a la cellule animale, <b>plus</b> une <b>paroi</b>, une grande <b>vacuole</b> et des <b>chloroplastes</b> (sauf l'oignon).</p></div>
+    <div><h4>Cellule bactérienne</h4><p class="size">≈ 1 à 5 µm</p><p><b>Pas de noyau</b> : son ADN est dans le cytoplasme. Elle a une membrane, un cytoplasme et une paroi.</p></div>
+   </div>
+   <div class="eq"><span class="lbl">Mitochondrie : respiration cellulaire</span>Glucose + O₂ → CO₂ + H₂O + énergie (ATP)</div>
+   <div class="eq"><span class="lbl">Chloroplaste : photosynthèse (grâce à la chlorophylle)</span>CO₂ + H₂O + lumière → glucose + O₂</div>
+   <ul>
+    <li><b>Turgescence</b> : dans l'eau pure, la cellule végétale absorbe l'eau et gonfle.</li>
+    <li><b>Plasmolyse</b> : dans l'eau salée, elle perd son eau et la membrane se décolle de la paroi.</li>
+    <li>Cellule <b>avec noyau</b> = <b>eucaryote</b>. Cellule <b>sans noyau</b> = <b>procaryote</b> (les bactéries).</li>
+   </ul>
+   <div class="scroll"><table class="mini"><thead><tr><th></th><th>Eucaryote</th><th>Procaryote</th></tr></thead><tbody>
+    <tr><td>Unicellulaire</td><td>levure, paramécie, amibe</td><td>bactéries</td></tr>
+    <tr><td>Pluricellulaire</td><td>animaux, plantes, champignons</td><td>aucun</td></tr></tbody></table></div>
+   <p class="hint">Le tableau « qui possède quoi » s'entraîne dans l'onglet Tableau des cellules.</p></article>
+
+  <article class="box" id="s4"><h3>De quoi est faite la matière vivante ?</h3>
+   <ul>
+    <li><b>Sulfate de cuivre anhydre</b> : cette poudre blanche devient <b>bleue en présence d'eau</b>. Elle bleuit avec le foie, la pomme et le champignon, donc le vivant contient de l'eau.</li>
+    <li>Il y en a beaucoup : environ <b>60 %</b> chez l'humain, ≈ 67 % dans le foie, ≈ 90 % dans le champignon et la salade.<br><span class="hint">Calcul : (masse de départ − masse séchée) ÷ masse de départ × 100.</span></li>
+    <li><b>Les atomes du vivant</b> : surtout <b>C, H, O, N</b> (plus un peu de P et S). Ce sont les mêmes atomes que sur Terre, mais pas dans les mêmes proportions : le vivant est riche en <b>carbone</b>, les roches en silicium.</li>
+    <li><b>Combustion du foie</b> : la <b>buée</b> montre qu'il contient de l'eau, l'<b>eau de chaux qui se trouble</b> montre du CO₂ (donc du carbone), et les <b>cendres</b> sont les minéraux. Le vivant brûle parce qu'il est <b>organique</b>.</li>
+   </ul>
+   <div class="fam">
+    <div><b>Glucides</b><span>glucose</span><em>C, H, O</em></div>
+    <div><b>Lipides</b><span>acide palmitique</span><em>C, H, O</em></div>
+    <div><b>Protéines</b><span>méthionine</span><em>C, H, O, N, S</em></div>
+    <div><b>Acides nucléiques</b><span>adénosine</span><em>C, H, O, N</em></div>
+   </div>
+   <p class="hint">Les 4 familles de molécules organiques, toutes construites autour du carbone.</p></article>
+
+  <article class="box" id="s5"><h3>Tous parents : un ancêtre commun</h3>
+   <ul>
+    <li><b>Niveau atomique</b> : les mêmes atomes (C, H, O, N) partout.</li>
+    <li><b>Niveau moléculaire</b> : les mêmes 4 familles de molécules, et beaucoup d'eau.</li>
+    <li><b>Niveau cellulaire</b> : toutes les cellules ont une membrane et un cytoplasme.</li>
+    <li><b>Anatomie comparée</b> : le bras de l'humain, l'aile de la chauve-souris, la nageoire de la baleine… ont les <b>mêmes os dans le même ordre</b> : 1 humérus, puis un radius et un cubitus, puis le carpe et 5 doigts. Seules la forme et la taille changent.</li>
+   </ul>
+   <p class="key">Conclusion : tous les êtres vivants ont un <b>ancêtre commun</b>.</p></article>
+
+  <h2 class="ch">Chapitre 2 · L'ADN, molécule de l'information génétique</h2>
+
+  <article class="box" id="s6"><h3>La structure de l'ADN</h3>
+   <ul>
+    <li><b>ADN = acide désoxyribonucléique</b>. Il contient 5 éléments : <b>C, H, O, N, P</b>.</li>
+    <li>Il est formé de <b>2 chaînes</b> enroulées en <b>double hélice</b> : on dit qu'il est <i>bicaténaire</i>.</li>
+    <li>Chaque chaîne est une suite de <b>nucléotides</b>. Un nucléotide = <b>phosphate + sucre (désoxyribose) + base azotée</b>.</li>
+    <li>Il y a 4 bases : <span class="b A">A</span> adénine, <span class="b T">T</span> thymine, <span class="b C">C</span> cytosine, <span class="b G">G</span> guanine.</li>
+   </ul>
+   <p class="key">Complémentarité : <span class="b A">A</span> ↔ <span class="b T">T</span> et <span class="b C">C</span> ↔ <span class="b G">G</span></p>
+   <ul>
+    <li>L'ordre des nucléotides s'appelle la <b>séquence</b>.</li>
+    <li>Dans le noyau, l'ADN forme des filaments : la <b>chromatine</b>. Quand la cellule se divise, elle se condense en <b>chromosomes</b> (des bâtonnets).</li>
+    <li>Chez les bactéries, l'ADN est dans le cytoplasme.</li>
+   </ul></article>
+
+  <article class="box" id="s7"><h3>Universalité de l'ADN et transgenèse</h3>
+   <ul>
+    <li>L'ADN de l'humain, du VIH et de la levure a la <b>même structure</b> : c'est l'<b>universalité</b>. Mais la <b>séquence</b> change : c'est la <b>variabilité</b>.</li>
+    <li>Un <b>gène</b> est un morceau d'ADN qui permet à la cellule de faire une fonction précise. L'ADN est une suite de gènes : c'est le <b>support de l'information génétique</b>.</li>
+   </ul>
+   <ol class="steps">
+    <li>On prélève le gène de l'hormone de croissance dans une cellule humaine, et on ouvre le plasmide d'une bactérie.</li>
+    <li>On insère le gène humain dans le plasmide.</li>
+    <li>On remet le plasmide dans la bactérie.</li>
+    <li>La bactérie se multiplie.</li>
+    <li>Les bactéries fabriquent de l'hormone de croissance humaine.</li>
+   </ol>
+   <div class="fam">
+    <div><b>Donneur</b><span>l'être humain</span></div>
+    <div><b>Receveur</b><span>la bactérie E. coli</span></div>
+    <div><b>Gène d'intérêt</b><span>hormone de croissance</span></div>
+    <div><b>Caractère exprimé</b><span>la bactérie produit l'hormone</span></div>
+   </div>
+   <p class="key">Un gène humain fonctionne dans une bactérie : le langage de l'ADN est <b>universel</b>. C'est encore un indice de parenté.</p></article>
+
+  <article class="box" id="s8"><h3>Les mutations</h3>
+   <ul>
+    <li>Une <b>mutation</b> est une <b>modification accidentelle de l'ADN</b>. Elle crée de la diversité et fait avancer l'évolution.</li>
+    <li><b>Mutation germinale</b> : dans les cellules reproductrices (spermatozoïdes, ovules). Elle est <b>transmise aux enfants</b>.</li>
+    <li><b>Mutation somatique</b> : dans les autres cellules. Elle ne touche <b>que la personne</b> (exemple : certains cancers).</li>
+    <li>Les <b>agents mutagènes</b> provoquent des mutations : UV, tabac, alcool, solvants. Une erreur de copie de l'ADN peut aussi en causer.</li>
+    <li>Une mutation crée une nouvelle version d'un gène. Les versions possibles d'un gène s'appellent des <b>allèles</b>.</li>
+   </ul></article>
+
+  <div class="row" style="justify-content:center"><button class="btn" id="goQuiz">Je me teste avec le quiz →</button></div>
+ </div>
+</section>
 
 <section class="panel on" id="quiz">
  <div class="box" id="quizBox"></div>
@@ -266,10 +406,13 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const best=store.get('best',null);if(best!=null)$('sBest').textContent=best+' %';
 let seen=store.get('seen',0);$('sSeen').textContent=seen;
 
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+const tabs=document.querySelectorAll('nav button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+ tabs.forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
 }));
+$('goQuiz').onclick=()=>{$('t-quiz').click();$('t-quiz').scrollIntoView({block:'start'})};
+document.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({block:'start'})});
 
 // Quiz
 let qs,qi,score,wrong;
