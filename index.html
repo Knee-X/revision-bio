@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision bio UAA3</title>
+<meta name="claude:search" content="Application de révision de biologie pour élèves du secondaire : la cellule, les molécules du vivant, l'ADN et les mutations. On s'entraîne avec un quiz à choix multiples, des cartes mémoire à retourner, un exercice de brin d'ADN complémentaire et un tableau des types de cellules à cocher. Style planche de microscope, couleurs de colorants rose et indigo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7fb,#14122a);--card:light-dark(#ffffff,#1f1c3d);--ink:light-dark(#1d1b45,#efeaff);--mute:light-dark(#5d5a86,#b3aedb);
+--indigo:light-dark(#2b2d7a,#9ea2ff);--pink:light-dark(#d93a7c,#ff7fb2);--pinkbg:light-dark(#fde3ee,#3d1f3a);--line:light-dark(#e6dff0,#2f2b55);
+--ok:light-dark(#137a4b,#5fe0a0);--okbg:light-dark(#dcf5e8,#173a2c);--ko:light-dark(#b3261e,#ff8a80);--kobg:light-dark(#fde2df,#3e1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--indigo);color:#fff}
+:root[data-theme=dark] header{background:#23206b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#23206b}}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+header h1{font-size:clamp(32px,5vw,50px);color:#fff}
+header p{margin:10px 0 0;color:#dcdcff;max-width:44ch}
+.stats{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+.stats b{display:block;font:600 30px Fredoka,sans-serif;color:#ffb3d1}
+.stats span{font-size:14px;color:#cfd0ff}
+header svg{width:100%;height:auto;max-height:240px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+nav button[aria-selected=true]{background:#fff;color:var(--indigo);border-color:#fff}
+:root[data-theme=dark] nav button[aria-selected=true]{color:#23206b}
+button:focus-visible,select:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:14px;font-weight:700;color:var(--pink);background:var(--pinkbg);padding:4px 12px;border-radius:999px}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;background:var(--pink);transition:width .3s}
+.q{font:600 clamp(21px,3vw,27px)/1.25 Fredoka,sans-serif;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:600 17px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--indigo)}
+.opt.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.opt:disabled{cursor:default}
+.expl{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--pinkbg);display:none}
+.expl.on{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{font:700 16px Nunito,sans-serif;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+.btn.alt{background:transparent;color:var(--indigo);border:2px solid var(--indigo)}
+select{font:600 16px Nunito,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.end{text-align:center;padding:10px 0}
+.big{font:600 64px Fredoka,sans-serif;color:var(--pink)}
+.flip{perspective:1200px;cursor:pointer;min-height:260px}
+.inner{position:relative;min-height:260px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.front{background:var(--indigo);color:#fff}
+:root[data-theme=dark] .front{background:#2f2c86}
+.front h3{font-size:clamp(26px,4vw,36px)}
+.front small{margin-top:14px;color:#cfd0ff}
+.back{background:var(--card);border:2px solid var(--pink);transform:rotateY(180deg);font-size:18px}
+@media (prefers-reduced-motion:reduce){.inner,.prog i{transition:none}}
+.dna{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.dna div{display:grid;gap:6px}
+.nt{font:600 22px Fredoka,sans-serif;height:48px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.A{background:#2e9e5b}.T{background:#c0392b}.C{background:#2f6fd6}.G{background:#3a3a3a}
+.slot{height:48px;border-radius:10px;border:2px dashed var(--mute);background:var(--bg);font:600 22px Fredoka,sans-serif;color:var(--ink);cursor:pointer}
+.slot.sel{border:3px solid var(--pink)}
+.slot.A,.slot.T,.slot.C,.slot.G{color:#fff;border-style:solid;border-color:transparent}
+.slot.wrong{outline:3px solid var(--ko);outline-offset:2px}
+.pick{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.pick button{width:56px;height:56px;border-radius:14px;border:0;font:600 24px Fredoka,sans-serif;color:#fff;cursor:pointer}
+.legend{font-size:14px;color:var(--mute);margin-top:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+th:first-child,td:first-child{text-align:left;font-weight:700}
+thead th{font-size:14px;color:var(--mute)}
+.cb{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:700 20px Nunito,sans-serif;color:var(--ink)}
+.cb.x{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.cb.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.cb.bad{background:var(--kobg);border-color:var(--ko);color:var(--ko)}
+.msg{font-weight:700;margin-top:14px}
+footer{color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}header svg{max-height:150px}.dna{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Révision bio : la cellule et l'ADN</h1>
+    <p>Quiz, cartes mémoire, brin d'ADN à compléter et tableau des cellules. Tout le cours de l'UAA3 en jouant.</p>
+    <div class="stats">
+     <div><b id="sBest">–</b><span>meilleur score au quiz</span></div>
+     <div><b id="sSeen">0</b><span>cartes retournées</span></div>
+    </div>
+   </div>
+   <svg viewBox="0 0 320 220" aria-label="Dessin d'une cellule végétale et d'une double hélice d'ADN">
+    <defs><radialGradient id="cy" cx=".4" cy=".35"><stop offset="0" stop-color="#ffe6f0"/><stop offset="1" stop-color="#f7b6d0"/></radialGradient></defs>
+    <rect x="18" y="22" width="190" height="176" rx="22" fill="#c8e9b0" stroke="#7fbf5a" stroke-width="6"/>
+    <rect x="28" y="32" width="170" height="156" rx="16" fill="url(#cy)"/>
+    <rect x="70" y="60" width="92" height="96" rx="30" fill="#e8f4ff" opacity=".9"/>
+    <circle cx="160" cy="62" r="22" fill="#4b3fa6"/><circle cx="154" cy="56" r="7" fill="#8b80e0"/>
+    <g fill="#3f9a45"><ellipse cx="50" cy="60" rx="12" ry="7"/><ellipse cx="54" cy="150" rx="12" ry="7" transform="rotate(30 54 150)"/><ellipse cx="180" cy="160" rx="12" ry="7" transform="rotate(-20 180 160)"/><ellipse cx="48" cy="108" rx="11" ry="6" transform="rotate(70 48 108)"/></g>
+    <g fill="#e36a3a"><ellipse cx="120" cy="172" rx="14" ry="7"/><ellipse cx="182" cy="112" rx="7" ry="13"/></g>
+    <g font-family="Nunito,sans-serif" font-size="11" font-weight="700" fill="#1d1b45">
+     <text x="96" y="112">vacuole</text><text x="132" y="98">noyau</text><text x="36" y="86">chloroplaste</text><text x="98" y="196" fill="#fff">paroi</text>
+    </g>
+    <g stroke-width="5" fill="none" stroke-linecap="round">
+     <path d="M240 10 C300 45,240 75,300 110 S240 175,300 210" stroke="#ff8ab8"/>
+     <path d="M300 10 C240 45,300 75,240 110 S300 175,240 210" stroke="#ffffff"/>
+    </g>
+    <g stroke-width="4"><line x1="252" y1="28" x2="288" y2="28" stroke="#2e9e5b"/><line x1="262" y1="58" x2="280" y2="58" stroke="#2f6fd6"/><line x1="252" y1="92" x2="288" y2="92" stroke="#c0392b"/><line x1="258" y1="132" x2="284" y2="132" stroke="#ffd24a"/><line x1="252" y1="168" x2="288" y2="168" stroke="#2e9e5b"/><line x1="262" y1="196" x2="280" y2="196" stroke="#2f6fd6"/></g>
+   </svg>
+  </div>
+  <nav role="tablist">
+   <button role="tab" id="t-quiz" aria-selected="true" data-p="quiz">Quiz</button>
+   <button role="tab" id="t-cards" aria-selected="false" data-p="cards">Cartes mémoire</button>
+   <button role="tab" id="t-dna" aria-selected="false" data-p="dna">Brin d'ADN</button>
+   <button role="tab" id="t-tab" aria-selected="false" data-p="tab">Tableau des cellules</button>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+
+<section class="panel on" id="quiz">
+ <div class="box" id="quizBox"></div>
+</section>
+
+<section class="panel" id="cards">
+ <div class="box">
+  <div class="top"><span class="tag" id="cTag"></span>
+   <select id="cFilter" aria-label="Chapitre"><option value="all">Tout le cours</option><option value="1">Chapitre 1 : la cellule et le vivant</option><option value="2">Chapitre 2 : l'ADN</option></select></div>
+  <div class="flip" id="flip" tabindex="0" role="button" aria-label="Retourner la carte">
+   <div class="inner"><div class="face front"><h3 id="cQ"></h3><small>Touche la carte pour voir la réponse</small></div><div class="face back" id="cA"></div></div>
+  </div>
+  <div class="row"><button class="btn alt" id="cPrev">← Précédente</button><button class="btn" id="cNext">Suivante →</button><button class="btn alt" id="cShuf">Mélanger</button></div>
+ </div>
+</section>
+
+<section class="panel" id="dna">
+ <div class="box">
+  <h2 style="font-size:28px">Complète le brin complémentaire</h2>
+  <p style="color:var(--mute)">Rappel : A s'associe avec T, C s'associe avec G. Touche une case vide, puis choisis la base.</p>
+  <div class="dna" id="dnaGrid"></div>
+  <div class="pick" id="dnaPick"></div>
+  <div class="legend">A adénine · T thymine · C cytosine · G guanine</div>
+  <div class="row"><button class="btn" id="dCheck">Vérifier</button><button class="btn alt" id="dNew">Nouveau brin</button></div>
+  <div class="msg" id="dMsg" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="panel" id="tab">
+ <div class="box">
+  <h2 style="font-size:28px">Qui possède quoi ?</h2>
+  <p style="color:var(--mute)">Coche les structures présentes dans chaque type de cellule, puis vérifie.</p>
+  <div class="scroll"><table><thead><tr><th>Structure</th><th>Végétale verte</th><th>Végétale sans chlorophylle (oignon)</th><th>Animale</th><th>Bactérie</th></tr></thead><tbody id="tBody"></tbody></table></div>
+  <div class="row"><button class="btn" id="tCheck">Vérifier</button><button class="btn alt" id="tReset">Recommencer</button></div>
+  <div class="msg" id="tMsg" aria-live="polite"></div>
+ </div>
+</section>
+
+</div></main>
+<footer class="band">D'après le cours Biologie UAA3 « Unité et diversité des êtres vivants », chapitres 1 et 2.</footer>
+
+<script>
+{
+const Q=[
+["Qui a donné le nom de « cellules » en observant du liège en 1665 ?",["Robert Hooke","Van Leeuwenhoek","Darwin","Schwann"],0,"Hooke a vu des petites « chambres » dans l'écorce de chêne, comme les chambres des moines."],
+["Qui a dessiné le premier noyau cellulaire ?",["Van Leeuwenhoek","Robert Hooke","Schleiden","Darwin"],0,"Van Leeuwenhoek perfectionnait des loupes et a observé plein de cellules."],
+["Que dit la théorie cellulaire (Schleiden et Schwann, 1839) ?",["Tout être vivant est formé de cellules","Seules les plantes ont des cellules","Les cellules naissent de rien","L'ADN est dans le noyau"],0,"La cellule est l'unité de base de tout être vivant."],
+["Un organisme formé d'une seule cellule est…",["unicellulaire","pluricellulaire","procaryote","eucaryote"],0,"Uni = un. Pluri = plusieurs."],
+["Le microscope optique grossit au maximum environ…",["1500 fois","30 fois","100 000 fois","10 fois"],0,"Au-delà, l'image devient floue à cause du pouvoir de résolution."],
+["Le pouvoir de résolution, c'est…",["la distance en dessous de laquelle deux points ne paraissent plus séparés","le grossissement du microscope","la taille de la cellule","la puissance de la lampe"],0,"Pour le microscope optique, c'est environ 1 µm."],
+["Quelle est la taille approximative d'une cellule animale (joue) ?",["50 µm","1 mm","1 µm","0,1 µm"],0,"Environ 50 micromètres."],
+["Quel organite est le lieu de la respiration cellulaire ?",["La mitochondrie","Le chloroplaste","La vacuole","La paroi"],0,"Glucose + O₂ → CO₂ + H₂O + énergie (ATP)."],
+["Quel organite est le lieu de la photosynthèse ?",["Le chloroplaste","La mitochondrie","Le noyau","La membrane"],0,"CO₂ + H₂O + lumière → glucose + O₂. Il contient la chlorophylle."],
+["Une cellule d'oignon dans l'eau salée perd son eau. C'est…",["la plasmolyse","la turgescence","la photosynthèse","la respiration"],0,"Dans l'eau pure, elle gonfle : c'est la turgescence."],
+["Une cellule d'oignon dans l'eau déminéralisée gonfle. C'est…",["la turgescence","la plasmolyse","une mutation","la transgenèse"],0,"L'eau entre dans la cellule."],
+["Quelle structure est présente chez la cellule végétale mais PAS chez la cellule animale ?",["La paroi","Le noyau","La membrane","La mitochondrie"],0,"Aussi : la vacuole et les chloroplastes (si chlorophyllienne)."],
+["Qu'est-ce qui manque à une cellule bactérienne ?",["Le noyau","La membrane","Le cytoplasme","L'ADN"],0,"Pas de noyau : son ADN est dans le cytoplasme."],
+["Une cellule sans noyau est appelée…",["procaryote","eucaryote","pluricellulaire","organite"],0,"Avec noyau = eucaryote."],
+["Que sont la levure et la paramécie ?",["Des eucaryotes unicellulaires","Des procaryotes","Des eucaryotes pluricellulaires","Des virus"],0,"Une seule cellule, mais avec un noyau."],
+["Existe-t-il des procaryotes pluricellulaires ?",["Non","Oui, les bactéries","Oui, les champignons","Oui, les plantes"],0,"Les procaryotes (bactéries) sont unicellulaires."],
+["Le sulfate de cuivre anhydre (poudre blanche) devient bleu en présence de…",["eau","dioxyde de carbone","huile","sel"],0,"Il bleuit avec le foie, la pomme, le champignon : le vivant contient de l'eau."],
+["Quelle est la proportion d'eau chez l'être humain ?",["Environ 60 %","Environ 10 %","Environ 95 %","Environ 30 %"],0,"La proportion d'eau est très élevée chez les êtres vivants."],
+["20 g de salade ne pèsent plus que 1,9 g une fois séchés. Quel % d'eau ?",["Environ 90 %","Environ 10 %","Environ 50 %","Environ 19 %"],0,"(20 − 1,9) ÷ 20 × 100 ≈ 90,5 %."],
+["Quels sont les principaux atomes du vivant ?",["C, H, O, N","Si, Al, Fe","Na, Cl","Ca, Mg, K"],0,"Carbone, hydrogène, oxygène, azote."],
+["Quel atome est beaucoup plus présent dans le vivant que dans les roches ?",["Le carbone","Le silicium","L'aluminium","Le fer"],0,"Les molécules organiques sont construites autour du carbone."],
+["L'eau de chaux se trouble en présence de…",["CO₂","O₂","eau","azote"],0,"Le foie qui brûle dégage du CO₂ : il contient du carbone."],
+["Lors de la combustion du foie, la buée sur le ballon montre qu'il contient…",["de l'eau (hydrogène)","du sel","du fer","du calcium"],0,"Les cendres restantes sont la matière minérale."],
+["Quelles sont les 4 familles de molécules organiques ?",["Glucides, lipides, protéines, acides nucléiques","Eau, sel, sucre, gras","C, H, O, N","ADN, ARN, ATP, glucose"],0,"Elles sont organisées autour du carbone."],
+["Le glucose appartient aux…",["glucides","lipides","protéines","acides nucléiques"],0,"Atomes : C, H, O."],
+["L'acide palmitique (acide gras) appartient aux…",["lipides","glucides","protéines","acides nucléiques"],0,"Atomes : C, H, O."],
+["La méthionine (acide aminé) appartient aux…",["protéines","lipides","glucides","acides nucléiques"],0,"Atomes : C, H, O, N et S (soufre)."],
+["L'adénosine appartient aux…",["acides nucléiques","protéines","lipides","glucides"],0,"Atomes : C, H, O, N."],
+["Le bras de l'humain, l'aile de la chauve-souris et la nageoire de la baleine ont les mêmes os. On en conclut…",["qu'ils ont un ancêtre commun","qu'ils mangent la même chose","qu'ils vivent au même endroit","rien du tout"],0,"Humérus, radius, cubitus, carpe et 5 doigts : c'est l'anatomie comparée."],
+["Que veut dire ADN ?",["Acide désoxyribonucléique","Acide de nucléotides","Atome d'azote","Acide aminé"],0,"Il contient 5 éléments : C, H, O, N, P."],
+["Combien de chaînes forment l'ADN ?",["2, en double hélice","1","3, en triple hélice","4"],0,"On dit que l'ADN est bicaténaire."],
+["Un nucléotide est formé de…",["un phosphate, un sucre et une base azotée","un acide aminé et un sucre","deux bases azotées","un lipide et un glucide"],0,"Le sucre est le désoxyribose."],
+["Qu'est-ce qui change d'un nucléotide à l'autre ?",["La base azotée","Le sucre","Le phosphate","Rien"],0,"4 bases : A, T, C, G."],
+["En face d'un A, on trouve toujours…",["T","C","G","A"],0,"A ↔ T et C ↔ G : c'est la complémentarité."],
+["En face d'un C, on trouve toujours…",["G","A","T","C"],0,"C ↔ G."],
+["Le brin complémentaire de ATCG est…",["TAGC","ATCG","GCTA","CGAT"],0,"A→T, T→A, C→G, G→C."],
+["L'ordre des nucléotides dans l'ADN s'appelle…",["la séquence","le gène","le chromosome","l'allèle"],0,"C'est cet ordre qui porte l'information."],
+["Dans le noyau, l'ADN se présente sous forme de filaments appelés…",["chromatine","chromosomes","plasmides","ribosomes"],0,"Pendant la division cellulaire, il se condense en chromosomes (bâtonnets)."],
+["Où est l'ADN chez une bactérie ?",["Dans le cytoplasme","Dans le noyau","Dans la paroi","Elle n'en a pas"],0,"Elle n'a pas de noyau mais a bien de l'ADN."],
+["Un gène, c'est…",["un morceau d'ADN qui permet à la cellule de faire une fonction précise","une cellule","une protéine","un chromosome entier"],0,"L'ADN est une succession de gènes."],
+["Dans la transgenèse de l'hormone de croissance, l'organisme receveur est…",["la bactérie E. coli","l'être humain","la levure","le VIH"],0,"Le donneur est l'humain. Le gène d'intérêt est celui de l'hormone de croissance."],
+["Pourquoi un gène humain fonctionne-t-il dans une bactérie ?",["Le langage de l'ADN est universel","Les bactéries sont humaines","Par hasard","La bactérie n'a pas d'ADN"],0,"C'est un indice de plus de la parenté des êtres vivants."],
+["L'ADN de l'humain, du VIH et de la levure a la même structure mais pas la même séquence. Cela montre…",["l'universalité et la variabilité de l'ADN","que l'ADN est toujours identique","que le VIH est humain","rien"],0,"Même structure = universel. Séquence différente = variable."],
+["Une mutation, c'est…",["une modification accidentelle de l'ADN","une cellule qui se divise","un gène transféré","une maladie contagieuse"],0,"C'est le « terreau » de l'évolution."],
+["Une mutation dans un spermatozoïde ou un ovule est…",["germinale, transmise aux enfants","somatique, non transmise","toujours sans effet","impossible"],0,"Seules les mutations germinales sont héritables."],
+["Une mutation dans une cellule de la peau due aux UV est…",["somatique : elle ne touche que la personne","germinale : elle passe aux enfants","une transgenèse","un allèle"],0,"Elle peut par exemple causer un cancer."],
+["Les UV, le tabac et l'alcool qui provoquent des mutations sont des…",["agents mutagènes","allèles","gènes","nucléotides"],0,"Ils abîment l'ADN."],
+["Les différentes versions possibles d'un même gène s'appellent…",["des allèles","des chromosomes","des mutations","des nucléotides"],0,"Une mutation crée un nouvel allèle."]
+];
+const C=[
+[1,"Cellule","L'unité de base de tout être vivant."],
+[1,"Théorie cellulaire","Schleiden et Schwann, 1839 : tout organisme est formé de cellules."],
+[1,"Pouvoir de résolution","La distance en dessous de laquelle deux points ne paraissent plus séparés. Microscope optique : 1 µm."],
+[1,"Organite","Un élément du cytoplasme qui a une fonction précise (mitochondrie, chloroplaste…)."],
+[1,"Cytoplasme","Le liquide de la cellule, dans lequel baignent les organites."],
+[1,"Membrane plasmique","Elle délimite le cytoplasme. Toutes les cellules en ont une."],
+[1,"Mitochondrie","Le lieu de la respiration cellulaire.<br><b>Glucose + O₂ → CO₂ + H₂O + énergie (ATP)</b>"],
+[1,"Chloroplaste","Le lieu de la photosynthèse. Contient la chlorophylle (verte).<br><b>CO₂ + H₂O + lumière → glucose + O₂</b>"],
+[1,"Turgescence","La cellule végétale dans l'eau pure absorbe l'eau et gonfle."],
+[1,"Plasmolyse","La cellule végétale dans l'eau salée perd son eau : la membrane se décolle de la paroi."],
+[1,"Eucaryote","Une cellule AVEC noyau : animale, végétale, champignon."],
+[1,"Procaryote","Une cellule SANS noyau : les bactéries."],
+[1,"Unicellulaire / pluricellulaire","Une seule cellule / plusieurs cellules."],
+[1,"Test au sulfate de cuivre anhydre","La poudre blanche devient bleue en présence d'eau : le vivant contient de l'eau."],
+[1,"Eau de chaux","Elle se trouble en présence de CO₂."],
+[1,"Atomes du vivant","Surtout C, H, O, N (plus un peu de P et S). Les mêmes que sur Terre, pas dans les mêmes proportions."],
+[1,"4 familles de molécules organiques","Glucides (glucose) · lipides (acide palmitique) · protéines (méthionine) · acides nucléiques (adénosine)."],
+[1,"Anatomie comparée","Comparer un même organe chez plusieurs espèces. Mêmes os dans les membres antérieurs = ancêtre commun."],
+[1,"Indices de parenté","Atomique (C, H, O, N) · moléculaire (mêmes 4 familles + eau) · cellulaire (membrane + cytoplasme) = ancêtre commun."],
+[2,"ADN","Acide désoxyribonucléique : 2 chaînes de nucléotides en double hélice (bicaténaire). Éléments : C, H, O, N, P."],
+[2,"Nucléotide","Phosphate + sucre (désoxyribose) + base azotée (A, T, C ou G)."],
+[2,"Complémentarité des bases","A ↔ T et C ↔ G, reliées par des liaisons hydrogène."],
+[2,"Séquence","L'ordre des nucléotides dans l'ADN."],
+[2,"Chromatine","L'ADN en filaments dans le noyau."],
+[2,"Chromosome","La chromatine condensée en bâtonnets, pendant la division cellulaire."],
+[2,"Gène","Un morceau d'ADN qui permet à la cellule d'accomplir une fonction particulière."],
+[2,"Universalité de l'ADN","Même structure et même langage chez tous les êtres vivants : un gène humain fonctionne dans une bactérie."],
+[2,"Transgenèse","Transférer un gène d'un organisme donneur dans un organisme receveur. Ex. : gène humain de l'hormone de croissance → bactérie E. coli."],
+[2,"Mutation","Une modification accidentelle de l'ADN. Source de diversité et d'évolution."],
+[2,"Mutation germinale","Dans les cellules reproductrices (spermatozoïdes, ovules) : transmise aux enfants."],
+[2,"Mutation somatique","Dans les autres cellules : ne touche que la personne (ex. cancer de la peau)."],
+[2,"Agent mutagène","Un facteur qui provoque des mutations : UV, tabac, alcool, solvants."],
+[2,"Allèle","Une des différentes versions possibles d'un gène."]
+];
+const T=[["Membrane",[1,1,1,1]],["Cytoplasme",[1,1,1,1]],["Noyau",[1,1,1,0]],["Paroi",[1,1,0,1]],["Vacuole",[1,1,0,0]],["Chloroplastes",[1,0,0,0]],["Mitochondries",[1,1,1,0]]];
+
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('bio-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('bio-'+k,JSON.stringify(v))}catch(e){}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=store.get('best',null);if(best!=null)$('sBest').textContent=best+' %';
+let seen=store.get('seen',0);$('sSeen').textContent=seen;
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+}));
+
+// Quiz
+let qs,qi,score,wrong;
+function startQuiz(list){qs=shuf(list).slice(0,Math.min(15,list.length));qi=0;score=0;wrong=[];showQ()}
+function showQ(){
+ const box=$('quizBox');
+ if(qi>=qs.length){
+  const pct=Math.round(score/qs.length*100);
+  const b=store.get('best',null);if(b==null||pct>b){store.set('best',pct);$('sBest').textContent=pct+' %'}
+  store.set('wrong',wrong.map(w=>w[0]));
+  box.innerHTML=`<div class="end"><div class="big">${score}/${qs.length}</div><p>${pct>=80?'Excellent, c\'est maîtrisé !':pct>=50?'Pas mal ! Encore un tour pour fixer tout ça.':'On s\'accroche : refais un tour, ça rentre vite.'}</p>
+  <div class="row" style="justify-content:center"><button class="btn" id="qAgain">Nouveau quiz</button>${wrong.length?`<button class="btn alt" id="qWrong">Revoir mes ${wrong.length} erreurs</button>`:''}<button class="btn alt" id="qAll">Toutes les questions (${Q.length})</button></div></div>`;
+  $('qAgain').onclick=()=>startQuiz(Q);$('qAll').onclick=()=>{qs=shuf(Q);qi=0;score=0;wrong=[];showQ()};
+  if(wrong.length){const w=wrong.slice();$('qWrong').onclick=()=>{qs=shuf(w);qi=0;score=0;wrong=[];showQ()}}
+  return;
+ }
+ const [q,opts,ans,ex]=qs[qi];
+ const order=shuf(opts.map((o,i)=>i));
+ box.innerHTML=`<div class="top"><span class="tag">Question ${qi+1} sur ${qs.length}</span><span style="color:var(--mute);font-weight:700">Score : ${score}</span></div>
+ <div class="prog"><i style="width:${qi/qs.length*100}%"></i></div>
+ <div class="q">${q}</div><div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${opts[i]}</button>`).join('')}</div>
+ <div class="expl" id="qEx"></div><div class="row"><button class="btn" id="qNext" style="display:none">${qi+1<qs.length?'Question suivante →':'Voir mon score'}</button></div>`;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i,ok=i===ans;if(ok)score++;else wrong.push(qs[qi]);
+  box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===ans)x.classList.add('good')});
+  if(!ok)b.classList.add('bad');
+  const e=$('qEx');e.innerHTML=(ok?'<b>Bravo !</b> ':'<b>Raté.</b> ')+ex;e.classList.add('on');
+  const n=$('qNext');n.style.display='';n.focus();n.onclick=()=>{qi++;showQ()};
+ });
+}
+startQuiz(Q);
+
+// Cards
+let cards,ci=0;
+function setCards(){const f=$('cFilter').value;cards=C.filter(c=>f==='all'||String(c[0])===f);ci=0;drawCard()}
+function drawCard(){const c=cards[ci];$('flip').classList.remove('on');$('cQ').textContent=c[1];$('cA').innerHTML=c[2];$('cTag').textContent=`Carte ${ci+1} sur ${cards.length}`}
+function flip(){const f=$('flip');f.classList.toggle('on');if(f.classList.contains('on')){seen++;store.set('seen',seen);$('sSeen').textContent=seen}}
+$('flip').onclick=flip;$('flip').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}if(e.key==='ArrowRight')$('cNext').click();if(e.key==='ArrowLeft')$('cPrev').click()};
+$('cNext').onclick=()=>{ci=(ci+1)%cards.length;drawCard()};
+$('cPrev').onclick=()=>{ci=(ci-1+cards.length)%cards.length;drawCard()};
+$('cShuf').onclick=()=>{cards=shuf(cards);ci=0;drawCard()};
+$('cFilter').onchange=setCards;setCards();
+
+// DNA
+const comp={A:'T',T:'A',C:'G',G:'C'};let top,ans2,sel=0;
+function newDna(){const n=window.innerWidth<700?6:9;top=Array.from({length:n},()=>'ATCG'[Math.floor(Math.random()*4)]);ans2=top.map(()=>'');sel=0;$('dMsg').textContent='';drawDna()}
+function drawDna(){
+ $('dnaGrid').innerHTML=top.map((b,i)=>`<div><span class="nt ${b}">${b}</span><button class="slot ${ans2[i]} ${i===sel?'sel':''}" data-i="${i}" aria-label="Case ${i+1}">${ans2[i]||'?'}</button></div>`).join('');
+ $('dnaGrid').querySelectorAll('.slot').forEach(s=>s.onclick=()=>{sel=+s.dataset.i;drawDna()});
+}
+$('dnaPick').innerHTML='ATCG'.split('').map(b=>`<button class="${b}" data-b="${b}" aria-label="Base ${b}">${b}</button>`).join('');
+$('dnaPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{ans2[sel]=b.dataset.b;const nx=ans2.findIndex(x=>!x);sel=nx<0?sel:nx;$('dMsg').textContent='';drawDna()});
+$('dCheck').onclick=()=>{
+ let bad=0;drawDna();
+ $('dnaGrid').querySelectorAll('.slot').forEach((s,i)=>{if(ans2[i]!==comp[top[i]]){bad++;s.classList.add('wrong')}});
+ $('dMsg').textContent=bad?`${bad} erreur${bad>1?'s':''}. Les cases entourées en rouge sont fausses. Rappel : A–T et C–G.`:'Parfait ! Le brin complémentaire est correct.';
+ $('dMsg').style.color=bad?'var(--ko)':'var(--ok)';
+};
+$('dNew').onclick=newDna;newDna();
+
+// Table
+let tv;
+function resetTab(){tv=T.map(()=>[0,0,0,0]);$('tMsg').textContent='';drawTab()}
+function drawTab(check){
+ $('tBody').innerHTML=T.map((r,i)=>`<tr><td>${r[0]}</td>${r[1].map((v,j)=>{let c=tv[i][j]?'x':'';if(check)c=tv[i][j]===v?(v?'good':''):'bad';return`<td><button class="cb ${c}" data-i="${i}" data-j="${j}" aria-label="${r[0]}, colonne ${j+1}" aria-pressed="${!!tv[i][j]}">${tv[i][j]?'✓':(check&&v?'!':'')}</button></td>`}).join('')}</tr>`).join('');
+ $('tBody').querySelectorAll('.cb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;tv[i][j]=tv[i][j]?0:1;$('tMsg').textContent='';drawTab()});
+}
+$('tCheck').onclick=()=>{let bad=0;T.forEach((r,i)=>r[1].forEach((v,j)=>{if(tv[i][j]!==v)bad++}));drawTab(true);
+ $('tMsg').textContent=bad?`${bad} case${bad>1?'s':''} à corriger (en rouge). Un « ! » marque une case qu'il fallait cocher.`:'Tableau parfait !';$('tMsg').style.color=bad?'var(--ko)':'var(--ok)'};
+$('tReset').onclick=resetTab;resetTab();
+}
+</script>
+</body>
+</html>
